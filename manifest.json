@@ -1,0 +1,78 @@
+{
+  "type": "plugin",
+  "id": "com.edgeever.vault-encrypt",
+  "name": "Vault Encrypt",
+  "version": "1.0.0",
+  "apiVersion": "2",
+  "settingsUi": "host",
+  "description": "End-to-end AES-256-GCM encryption for individual notes, notebooks, and tags with lock-screen cards and a secure fullscreen editor.",
+  "locales": {
+    "zh-CN": {
+      "name": "笔记加密保险箱",
+      "description": "支持单篇笔记、指定分类（笔记本）与标签的 AES-256-GCM 本地加密，提供锁屏卡片与明文不落盘的全屏安全编辑器。"
+    }
+  },
+  "author": "EdgeEver Community",
+  "entry": "./main.js",
+  "platforms": ["web", "desktop"],
+  "permissions": [
+    "notes:read",
+    "notes:write",
+    "metadata:read",
+    "editor:read",
+    "editor:write",
+    "ui:commands",
+    "ui:navigation",
+    "ui:notices",
+    "ui:panels",
+    "ui:embeds",
+    "storage",
+    "secrets"
+  ],
+  "settings": {
+    "fields": [
+      {
+        "key": "sessionTimeoutMinutes",
+        "type": "number",
+        "label": "Session Auto-Lock (Minutes)",
+        "description": "Automatically clear unlocked master key from memory after inactivity.",
+        "default": 15,
+        "min": 1,
+        "max": 240,
+        "step": 1,
+        "locales": {
+          "zh-CN": {
+            "label": "会话自动锁定时间（分钟）",
+            "description": "超过设定时间无操作后，自动清除内存中的主密钥并重新上锁。"
+          }
+        }
+      },
+      {
+        "key": "includeSubNotebooks",
+        "type": "boolean",
+        "label": "Include Sub-Notebooks",
+        "description": "When a notebook is protected, automatically include all of its child notebooks.",
+        "default": true,
+        "locales": {
+          "zh-CN": {
+            "label": "保护笔记本时包含子笔记本",
+            "description": "开启后，对父级笔记本启用加密保护时会自动覆盖其下所有子笔记本。"
+          }
+        }
+      },
+      {
+        "key": "autoNotifyUnencrypted",
+        "type": "boolean",
+        "label": "Notify Unencrypted Protected Notes",
+        "description": "Show a notice when a new or updated note inside a protected notebook or tag is not yet encrypted.",
+        "default": true,
+        "locales": {
+          "zh-CN": {
+            "label": "受保护分类/标签未加密提醒",
+            "description": "当受保护的笔记本或标签下出现未加密笔记时弹出轻提示。"
+          }
+        }
+      }
+    ]
+  }
+}

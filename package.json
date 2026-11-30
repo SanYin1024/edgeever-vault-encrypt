@@ -1,0 +1,16 @@
+{
+  "name": "edgeever-vault-encrypt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EdgeEver 笔记加密插件：支持单篇、指定分类（笔记本）和标签的端到端加密与安全编辑。",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}
