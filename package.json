@@ -1,6 +1,6 @@
 {
   "name": "edgeever-vault-encrypt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "EdgeEver 笔记加密插件：支持单篇、指定分类（笔记本）和标签的端到端加密与安全编辑。",

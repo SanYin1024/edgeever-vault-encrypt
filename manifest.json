@@ -2,7 +2,7 @@
   "type": "plugin",
   "id": "com.edgeever.vault-encrypt",
   "name": "Vault Encrypt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": "2",
   "settingsUi": "host",
   "description": "End-to-end AES-256-GCM encryption for individual notes, notebooks, and tags with lock-screen cards and a secure fullscreen editor.",
@@ -32,7 +32,7 @@
   "settings": {
     "fields": [
       {
-        "key": "sessionTimeoutMinutes",
+        "key": "session_timeout_minutes",
         "type": "number",
         "label": "Session Auto-Lock (Minutes)",
         "description": "Automatically clear unlocked master key from memory after inactivity.",
@@ -48,7 +48,7 @@
         }
       },
       {
-        "key": "includeSubNotebooks",
+        "key": "include_sub_notebooks",
         "type": "boolean",
         "label": "Include Sub-Notebooks",
         "description": "When a notebook is protected, automatically include all of its child notebooks.",
@@ -61,7 +61,7 @@
         }
       },
       {
-        "key": "autoNotifyUnencrypted",
+        "key": "auto_notify_unencrypted",
         "type": "boolean",
         "label": "Notify Unencrypted Protected Notes",
         "description": "Show a notice when a new or updated note inside a protected notebook or tag is not yet encrypted.",

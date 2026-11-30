@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   createMasterVerifier,
@@ -24,9 +25,9 @@ function createMockContext(seedNotes = [], seedNotebooks = []) {
   const storage = new Map();
   const secrets = new Map();
   const settings = new Map([
-    ["sessionTimeoutMinutes", 15],
-    ["includeSubNotebooks", true],
-    ["autoNotifyUnencrypted", true],
+    ["session_timeout_minutes", 15],
+    ["include_sub_notebooks", true],
+    ["auto_notify_unencrypted", true],
   ]);
   const createdPlaintexts = [];
   let seq = 1;
@@ -283,4 +284,15 @@ test("Markdown 预览渲染与 XSS 防护", () => {
   assert.equal(html.includes("&lt;script&gt;"), true);
   assert.equal(html.includes("javascript:"), false);
   assert.equal(html.includes('href="https://example.com"'), true);
+});
+
+test("manifest.json 符合 EdgeEver 宿主校验规则", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+  assert.match(manifest.id, /^[a-z0-9]+(?:[._-][a-z0-9]+)+$/);
+  assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
+  assert.equal(manifest.apiVersion, "2");
+  assert.equal(manifest.settingsUi, "host");
+  for (const field of manifest.settings?.fields ?? []) {
+    assert.match(field.key, /^[a-z][a-z0-9._-]*$/);
+  }
 });

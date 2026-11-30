@@ -84,9 +84,9 @@ export class VaultService {
 
   async getSettings(): Promise<VaultSettings> {
     const [timeoutRaw, includeSubRaw, autoNotifyRaw] = await Promise.all([
-      this.context.settings.get("sessionTimeoutMinutes"),
-      this.context.settings.get("includeSubNotebooks"),
-      this.context.settings.get("autoNotifyUnencrypted"),
+      this.context.settings.get("session_timeout_minutes"),
+      this.context.settings.get("include_sub_notebooks"),
+      this.context.settings.get("auto_notify_unencrypted"),
     ]);
     const timeoutNum = typeof timeoutRaw === "number" && Number.isFinite(timeoutRaw) ? timeoutRaw : 15;
     return {
